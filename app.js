@@ -203,64 +203,161 @@ document.addEventListener('DOMContentLoaded', () => {
   const openCsBtns = document.querySelectorAll('.open-case-study-btn');
 
   const caseStudies = {
-    scanner: `
+    securescan: `
       <div class="space-y-space-md">
         <div class="flex items-center justify-between border-b border-outline-variant/30 pb-space-sm">
           <div>
-            <span class="font-mono-sm text-mono-sm text-secondary font-bold">CASE STUDY 01 // PYTHON TOOLING</span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">Web Application Inspector & Automated Request Analyzer</h2>
-            <p class="font-body-md text-secondary">Automated HTTP Request Testing, Response Parsing & Code Inspection Engine</p>
+            <span class="font-mono-sm text-mono-sm text-secondary font-bold">CASE STUDY 01 // CYBERSECURITY & FULL-STACK</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">SecureScan</h2>
+            <p class="font-body-md text-secondary">Full-Stack Cybersecurity Observability & Web Hygiene Platform</p>
           </div>
-          <span class="px-space-sm py-space-xs bg-secondary/10 text-secondary font-mono-sm rounded">WEB TOOLING</span>
+          <span class="px-space-sm py-space-xs bg-secondary/10 text-secondary font-mono-sm rounded">CYBERSECURITY</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
           <div class="bg-surface-container p-space-md rounded">
-            <span class="font-mono-sm text-on-surface-variant block">CORE ENGINE</span>
-            <span class="font-headline-sm text-on-surface font-semibold">Python + Requests + BeautifulSoup</span>
+            <span class="font-mono-sm text-on-surface-variant block">BACKEND & AUDIT ENGINE</span>
+            <span class="font-headline-sm text-on-surface font-semibold">FastAPI + HTTPX + SSRF Guard</span>
           </div>
           <div class="bg-surface-container p-space-md rounded">
-            <span class="font-mono-sm text-on-surface-variant block">KEY FEATURES</span>
-            <span class="font-headline-sm text-on-surface font-semibold">DOM Inspection, Status Audit, Headers</span>
+            <span class="font-mono-sm text-on-surface-variant block">SECOPS DASHBOARD</span>
+            <span class="font-headline-sm text-on-surface font-semibold">React 18 + Vite + Tailwind CSS</span>
           </div>
           <div class="bg-surface-container p-space-md rounded">
-            <span class="font-mono-sm text-on-surface-variant block">REPORT OUTPUT</span>
-            <span class="font-headline-sm text-primary font-semibold">Diagnostic Report & Audit PDF</span>
+            <span class="font-mono-sm text-on-surface-variant block">DATABASE & REPORTS</span>
+            <span class="font-headline-sm text-primary font-semibold">Supabase (PostgreSQL) + ReportLab PDF</span>
           </div>
         </div>
 
         <div class="space-y-space-sm">
-          <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">1. Project Overview & Intent</h3>
+          <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">1. Project Overview & Architecture</h3>
           <p class="font-body-md text-on-surface-variant leading-relaxed">
-            Engineered an automated web request analyzer and DOM inspector tool written in Python. The application crawls target web endpoints, validates response status codes, checks required HTTP security headers, and parses DOM elements to help developers ensure website health, performance, and structure.
+            SecureScan is an end-to-end cybersecurity observability platform designed for passive, non-intrusive hygiene assessments on public web endpoints. Rather than invasive penetration attempts, SecureScan analyzes TLS certificate lifecycles, HTTP response headers (HSTS, CSP, X-Frame-Options), cookie attributes (Secure, HttpOnly, SameSite), and server fingerprint leaks across an automated 100-point posture scoring matrix.
           </p>
         </div>
 
         <div class="space-y-space-sm">
-          <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">2. Analysis Capabilities & Pipeline</h3>
+          <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">2. Key Technical Capabilities</h3>
           <ul class="list-disc list-inside font-body-md text-on-surface-variant space-y-space-xs">
-            <li><strong>Automated Request Testing:</strong> Programmatic payload transmission to test query parameter handling and status response reliability.</li>
-            <li><strong>DOM Node & Link Extraction:</strong> Recursive link parsing and HTML tree structure validation using BeautifulSoup.</li>
-            <li><strong>Header Verification & Audits:</strong> Automated validation of essential HTTP headers, content types, and server response metrics.</li>
+            <li><strong>Enterprise SSRF Mitigation:</strong> Multi-layer defense preventing Server-Side Request Forgery by disallowing private IP address ranges (RFC 1918), localhost, cloud metadata endpoints, and DNS rebinding before issuing asynchronous outbound requests.</li>
+            <li><strong>Sub-4s Asynchronous Scan Engine:</strong> Built using Python's FastAPI and asynchronous HTTPX clients to achieve low latency and concurrent endpoint checks.</li>
+            <li><strong>Interactive SecOps Dashboard:</strong> Built with React 18 and Tailwind CSS, featuring posture trajectory history charts, vulnerability categorization, and remediation recommendations.</li>
+            <li><strong>Automated PDF Audit Reports:</strong> Compiles downloadable compliance-ready executive PDF summaries directly via ReportLab.</li>
           </ul>
         </div>
 
         <div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant/30">
           <div class="flex justify-between font-mono-sm text-on-surface-variant mb-space-xs">
-            <span>scanner/core/inspector_engine.py</span>
-            <span class="text-secondary font-mono">AUTOMATED RESPONSE TEST</span>
+            <span>securescan/engine/ssrf_defense.py</span>
+            <span class="text-secondary font-mono">SSRF MITIGATION & AUDIT ENGINE</span>
           </div>
-          <pre class="font-label-code text-label-code text-on-surface"><code><span class="text-primary">def</span> <span class="text-on-surface font-semibold">evaluate_endpoint_health</span>(target_url, params):
-    test_params = params.copy()
-    test_params[<span class="text-secondary">'test_mode'</span>] = <span class="text-secondary">'audit'</span>
-    
-    response = requests.get(target_url, params=test_params)
-    <span class="text-primary">if</span> response.status_code == 200:
-        <span class="text-primary">return</span> InspectionReport(
-            status=<span class="text-secondary">'HEALTHY'</span>,
-            response_time=response.elapsed.total_seconds(),
-            content_type=response.headers.get(<span class="text-secondary">'Content-Type'</span>)
-        )</code></pre>
+          <pre class="font-label-code text-label-code text-on-surface"><code><span class="text-primary">import</span> ipaddress, socket, urllib.parse
+<span class="text-primary">import</span> httpx
+
+<span class="text-primary">def</span> <span class="text-on-surface font-semibold">validate_safe_target</span>(target_url: str) -&gt; bool:
+    parsed = urllib.parse.urlparse(target_url)
+    <span class="text-primary">if</span> parsed.scheme <span class="text-primary">not in</span> (<span class="text-secondary">"http"</span>, <span class="text-secondary">"https"</span>):
+        <span class="text-primary">return False</span>
+    ip = socket.gethostbyname(parsed.hostname)
+    ip_obj = ipaddress.ip_address(ip)
+    <span class="text-primary">return not</span> (ip_obj.is_private <span class="text-primary">or</span> ip_obj.is_loopback <span class="text-primary">or</span> ip_obj.is_reserved)
+
+<span class="text-primary">async def</span> <span class="text-on-surface font-semibold">audit_endpoint</span>(target_url: str):
+    <span class="text-primary">if not</span> validate_safe_target(target_url):
+        <span class="text-primary">raise</span> ValueError(<span class="text-secondary">"SSRF Protection: Target IP is restricted"</span>)
+    <span class="text-primary">async with</span> httpx.AsyncClient(timeout=4.0) <span class="text-primary">as</span> client:
+        response = <span class="text-primary">await</span> client.get(target_url, follow_redirects=<span class="text-primary">True</span>)
+        <span class="text-primary">return</span> evaluate_posture(response)</code></pre>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+          <a href="https://secureescan-gilt.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-primary text-on-primary font-mono-md text-mono-md font-semibold rounded hover:bg-primary-fixed transition-colors">
+            <span>Live Platform</span>
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+          </a>
+          <a href="https://github.com/govinduu-ui/SecureScan.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container text-on-surface font-mono-md text-mono-md rounded hover:bg-surface-container-high transition-colors">
+            <span>GitHub Repository</span>
+            <span class="material-symbols-outlined text-[16px]">code</span>
+          </a>
+        </div>
+      </div>
+    `,
+    scanner: `
+      <div class="space-y-space-md">
+        <div class="flex items-center justify-between border-b border-outline-variant/30 pb-space-sm">
+          <div>
+            <span class="font-mono-sm text-mono-sm text-secondary font-bold">CASE STUDY 01 // CYBERSECURITY & FULL-STACK</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">SecureScan</h2>
+            <p class="font-body-md text-secondary">Full-Stack Cybersecurity Observability & Web Hygiene Platform</p>
+          </div>
+          <span class="px-space-sm py-space-xs bg-secondary/10 text-secondary font-mono-sm rounded">CYBERSECURITY</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+          <div class="bg-surface-container p-space-md rounded">
+            <span class="font-mono-sm text-on-surface-variant block">BACKEND & AUDIT ENGINE</span>
+            <span class="font-headline-sm text-on-surface font-semibold">FastAPI + HTTPX + SSRF Guard</span>
+          </div>
+          <div class="bg-surface-container p-space-md rounded">
+            <span class="font-mono-sm text-on-surface-variant block">SECOPS DASHBOARD</span>
+            <span class="font-headline-sm text-on-surface font-semibold">React 18 + Vite + Tailwind CSS</span>
+          </div>
+          <div class="bg-surface-container p-space-md rounded">
+            <span class="font-mono-sm text-on-surface-variant block">DATABASE & REPORTS</span>
+            <span class="font-headline-sm text-primary font-semibold">Supabase (PostgreSQL) + ReportLab PDF</span>
+          </div>
+        </div>
+
+        <div class="space-y-space-sm">
+          <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">1. Project Overview & Architecture</h3>
+          <p class="font-body-md text-on-surface-variant leading-relaxed">
+            SecureScan is an end-to-end cybersecurity observability platform designed for passive, non-intrusive hygiene assessments on public web endpoints. Rather than invasive penetration attempts, SecureScan analyzes TLS certificate lifecycles, HTTP response headers (HSTS, CSP, X-Frame-Options), cookie attributes (Secure, HttpOnly, SameSite), and server fingerprint leaks across an automated 100-point posture scoring matrix.
+          </p>
+        </div>
+
+        <div class="space-y-space-sm">
+          <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">2. Key Technical Capabilities</h3>
+          <ul class="list-disc list-inside font-body-md text-on-surface-variant space-y-space-xs">
+            <li><strong>Enterprise SSRF Mitigation:</strong> Multi-layer defense preventing Server-Side Request Forgery by disallowing private IP address ranges (RFC 1918), localhost, cloud metadata endpoints, and DNS rebinding before issuing asynchronous outbound requests.</li>
+            <li><strong>Sub-4s Asynchronous Scan Engine:</strong> Built using Python's FastAPI and asynchronous HTTPX clients to achieve low latency and concurrent endpoint checks.</li>
+            <li><strong>Interactive SecOps Dashboard:</strong> Built with React 18 and Tailwind CSS, featuring posture trajectory history charts, vulnerability categorization, and remediation recommendations.</li>
+            <li><strong>Automated PDF Audit Reports:</strong> Compiles downloadable compliance-ready executive PDF summaries directly via ReportLab.</li>
+          </ul>
+        </div>
+
+        <div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant/30">
+          <div class="flex justify-between font-mono-sm text-on-surface-variant mb-space-xs">
+            <span>securescan/engine/ssrf_defense.py</span>
+            <span class="text-secondary font-mono">SSRF MITIGATION & AUDIT ENGINE</span>
+          </div>
+          <pre class="font-label-code text-label-code text-on-surface"><code><span class="text-primary">import</span> ipaddress, socket, urllib.parse
+<span class="text-primary">import</span> httpx
+
+<span class="text-primary">def</span> <span class="text-on-surface font-semibold">validate_safe_target</span>(target_url: str) -&gt; bool:
+    parsed = urllib.parse.urlparse(target_url)
+    <span class="text-primary">if</span> parsed.scheme <span class="text-primary">not in</span> (<span class="text-secondary">"http"</span>, <span class="text-secondary">"https"</span>):
+        <span class="text-primary">return False</span>
+    ip = socket.gethostbyname(parsed.hostname)
+    ip_obj = ipaddress.ip_address(ip)
+    <span class="text-primary">return not</span> (ip_obj.is_private <span class="text-primary">or</span> ip_obj.is_loopback <span class="text-primary">or</span> ip_obj.is_reserved)
+
+<span class="text-primary">async def</span> <span class="text-on-surface font-semibold">audit_endpoint</span>(target_url: str):
+    <span class="text-primary">if not</span> validate_safe_target(target_url):
+        <span class="text-primary">raise</span> ValueError(<span class="text-secondary">"SSRF Protection: Target IP is restricted"</span>)
+    <span class="text-primary">async with</span> httpx.AsyncClient(timeout=4.0) <span class="text-primary">as</span> client:
+        response = <span class="text-primary">await</span> client.get(target_url, follow_redirects=<span class="text-primary">True</span>)
+        <span class="text-primary">return</span> evaluate_posture(response)</code></pre>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+          <a href="https://secureescan-gilt.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-primary text-on-primary font-mono-md text-mono-md font-semibold rounded hover:bg-primary-fixed transition-colors">
+            <span>Live Platform</span>
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+          </a>
+          <a href="https://github.com/govinduu-ui/SecureScan.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container text-on-surface font-mono-md text-mono-md rounded hover:bg-surface-container-high transition-colors">
+            <span>GitHub Repository</span>
+            <span class="material-symbols-outlined text-[16px]">code</span>
+          </a>
         </div>
       </div>
     `,
