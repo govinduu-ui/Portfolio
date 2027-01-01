@@ -1,95 +1,1050 @@
-/* Custom Styles & Utilities for Akku Portfolio */
+/* ==========================================================================
+   The Portfolio Depot — Shipping Container Claw Portfolio
+   ========================================================================== */
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    overscroll-behavior: none;
-    background-color: #111317;
-    color: #e2e2e6;
-  }
+/* Registered custom properties so width, height & depth animate smoothly
+   without transform: scale(), keeping text crisp at all sizes. */
+@property --cw {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 240px;
+}
+@property --ch {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 103px;
+}
+@property --cd {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 96px;
 }
 
-/* Custom Scrollbar - Sleek Dark Theme */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+:root {
+  --blue-top: #0f74e0;
+  --blue-mid: #1f93f2;
+  --blue-bot: #46b8ff;
+  --nav-text: #e6f3ff;
+  --meta-text: #d7ecff;
+  --yellow: #ffd23f;
+  --navy-wall: #0c1930;
+  --navy-wall-deep: #091326;
+  --ink-light: #e9f2fc;
+  --ink-muted: #b9cee6;
+
+  --font-display: "Clash Display", system-ui, sans-serif;
+  --font-body: "Cabinet Grotesk", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --pad-x: 48px;
+  --nav-h: 72px;
+  --rail-top: 18px;
+  --rail-h: 16px;
+
+  --ease-crane: cubic-bezier(0.55, 0, 0.25, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
-::-webkit-scrollbar-track {
-  background: #0c0e11;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #282a2d;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--ink-light);
+  background: var(--blue-top);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   App Shell & Background
+   ========================================================================== */
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--blue-top) 0%,
+    var(--blue-mid) 55%,
+    var(--blue-bot) 100%
+  );
+}
+
+/* ==========================================================================
+   PART 1: Navigation Bar (72px tall)
+   ========================================================================== */
+
+.nav {
+  position: relative;
+  z-index: 900;
+  flex: 0 0 var(--nav-h);
+  height: var(--nav-h);
+  padding: 0 var(--pad-x);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav__logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav__logo:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.nav__logo img {
+  display: block;
+  width: 112px;
+  height: auto;
+  max-height: 44px;
+  object-fit: contain;
+  object-position: left center;
+  filter: invert(1) contrast(1.4);
+  mix-blend-mode: screen;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav__link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 8px 4px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--nav-text);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.nav__link:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav__link[aria-current="true"] {
+  color: var(--yellow);
+}
+
+.nav__link:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.nav__cta {
+  justify-self: end;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.nav__cta:hover {
+  color: var(--yellow);
+  transform: translateY(-1px);
+}
+
+.nav__cta:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   PART 2: Full-Height Stage
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+
+/* Faint white blueprint grid: 1px lines at 8% opacity every 44px */
+.stage__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Top-left depot metadata line */
+.depot-meta {
+  position: absolute;
+  top: 46px;
+  left: var(--pad-x);
+  z-index: 3;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--meta-text);
+  pointer-events: none;
+  user-select: none;
+}
+
+.depot-meta__accent {
+  color: var(--yellow);
+}
+
+/* Huge backdrop word "PORTFOLIO" */
+.stage__backdrop {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(90px, 19vw, 330px);
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  color: #ffffff;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.96;
+}
+
+/* Bottom-centre frosted prompt pill */
+.stage__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(12, 34, 68, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f0f7ff;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Rail & Claw (white, glossy, rounded toy crane)
+   ========================================================================== */
+
+.crane {
+  position: absolute;
+  inset: 0;
+  z-index: 600;
+  pointer-events: none;
+  --crane-dur: 0.75s;
+}
+
+.crane__rail {
+  position: absolute;
+  top: var(--rail-top);
+  left: 0;
+  right: 0;
+  height: var(--rail-h);
+  background: linear-gradient(180deg, #ffffff 0%, #eef4fa 48%, #c9d6e4 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(90, 125, 165, 0.45);
+  box-shadow: 0 8px 20px rgba(6, 52, 118, 0.28);
+}
+
+.crane__rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    to right,
+    rgba(62, 102, 148, 0.26) 0 12px,
+    transparent 12px 24px
+  );
+}
+
+.crane__carriage {
+  position: absolute;
+  top: calc(var(--rail-top) - 9px);
+  left: 50%;
+  width: 68px;
+  height: 34px;
+  margin-left: -34px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 55%, #d3dfec 100%);
+  border: 1px solid rgba(110, 140, 174, 0.35);
+  box-shadow:
+    0 6px 16px rgba(6, 52, 118, 0.26),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+  will-change: transform;
+  transition: transform var(--crane-dur) var(--ease-crane);
+}
+
+.crane__wheel {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a8bacd, #566a80);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Chrome rod hanging from carriage */
+.crane__rod {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  width: 10px;
+  height: 60px;
+  margin-left: -5px;
+  background: linear-gradient(
+    90deg,
+    #8c9bad 0%,
+    #f5f9fd 36%,
+    #ffffff 50%,
+    #c6d3e0 74%,
+    #7f90a3 100%
+  );
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 4px 12px rgba(6, 52, 118, 0.2);
+  will-change: height;
+  transition: height var(--crane-dur) var(--ease-crane);
+}
+
+/* Grip head at bottom of rod */
+.crane__head {
+  position: absolute;
+  top: calc(32px + 60px - 2px);
+  left: 50%;
+  width: 72px;
+  height: 34px;
+  margin-left: -36px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f5fb 58%, #cddae8 100%);
+  border: 1px solid rgba(110, 140, 174, 0.38);
+  box-shadow:
+    0 8px 20px rgba(6, 52, 118, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96);
+  will-change: top;
+  transition: top var(--crane-dur) var(--ease-crane);
+}
+
+.crane__head::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: #b8c8da;
+  box-shadow: inset 0 1px 2px rgba(32, 56, 86, 0.25);
+}
+
+/* Two L-shaped white fingers spanning 1.06 × container width */
+.crane__arm {
+  position: absolute;
+  top: 12px;
+  height: 11px;
+  width: 110px;
+  background: linear-gradient(180deg, #ffffff 0%, #e7eff7 60%, #c6d4e3 100%);
+  border: 1px solid rgba(105, 136, 170, 0.35);
+  box-shadow: 0 4px 10px rgba(6, 52, 118, 0.22);
+  will-change: width;
+  transition: width var(--crane-dur) var(--ease-crane);
+}
+
+.crane__arm--left {
+  right: calc(100% - 10px);
+  border-radius: 8px 0 0 8px;
+  transform-origin: right center;
+}
+
+.crane__arm--right {
+  left: calc(100% - 10px);
+  border-radius: 0 8px 8px 0;
+  transform-origin: left center;
+}
+
+.crane__finger {
+  position: absolute;
+  top: -1px;
+  width: 12px;
+  height: 46px;
+  background: linear-gradient(90deg, #dce6f1 0%, #ffffff 48%, #c7d5e4 100%);
+  border: 1px solid rgba(105, 136, 170, 0.35);
+  border-radius: 6px 6px 9px 9px;
+  box-shadow: 0 6px 14px rgba(6, 52, 118, 0.24);
+  transform-origin: top center;
+  will-change: transform, height;
+  transition:
+    transform 0.24s var(--ease-spring),
+    height var(--crane-dur) var(--ease-crane);
+}
+
+.crane__finger--left {
+  left: -2px;
+  transform: rotate(0deg);
+}
+
+.crane__finger--right {
+  right: -2px;
+  transform: rotate(0deg);
+}
+
+/* Open state: outward ±16° with springy bounce */
+.crane.is-open .crane__finger--left {
+  transform: rotate(16deg);
+}
+
+.crane.is-open .crane__finger--right {
+  transform: rotate(-16deg);
+}
+
+/* ==========================================================================
+   3D Shipping Containers
+   ========================================================================== */
+
+.pile {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.container-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  --cw: 240px;
+  --ch: 103px;
+  --cd: 96px;
+  --c-main: #e5322d;
+  --c-dark: #a91f1b;
+  --c-ink: #ff6e68;
+  --label-scale: 0.28;
+  width: var(--cw);
+  height: var(--ch);
+  margin-left: calc(var(--cw) * -0.5);
+  margin-top: calc(var(--ch) * -0.5);
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  will-change: transform, width, height, --cw, --ch, --cd;
+  transition:
+    transform 0.85s var(--ease-crane),
+    width 0.85s var(--ease-crane),
+    height 0.85s var(--ease-crane),
+    margin-left 0.85s var(--ease-crane),
+    margin-top 0.85s var(--ease-crane),
+    --cw 0.85s var(--ease-crane),
+    --ch 0.85s var(--ease-crane),
+    --cd 0.85s var(--ease-crane);
+}
+
+.container-slot.is-lifting {
+  z-index: 500 !important;
+  transition:
+    transform 0.95s var(--ease-crane),
+    width 0.95s var(--ease-crane),
+    height 0.95s var(--ease-crane),
+    margin-left 0.95s var(--ease-crane),
+    margin-top 0.95s var(--ease-crane),
+    --cw 0.95s var(--ease-crane),
+    --ch 0.95s var(--ease-crane),
+    --cd 0.95s var(--ease-crane);
+}
+
+.container-slot.is-returning {
+  z-index: 480 !important;
+}
+
+.container-slot.is-held {
+  z-index: 500 !important;
+}
+
+/* Hover & focus wrapper lifts box 10px without fighting slot transform */
+.container-hover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.24s var(--ease-crane);
+}
+
+.container-slot:not(.is-held):not(.is-lifting):hover .container-hover,
+.container-slot:not(.is-held):not(.is-lifting):has(.container-trigger:focus-visible) .container-hover {
+  transform: translateY(-10px);
+}
+
+.box3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Common face styling with vertical corrugated ribs */
+.face {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  backface-visibility: visible;
+}
+
+.face--ribbed {
+  background-color: var(--c-main);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.11) 0px,
+      rgba(255, 255, 255, 0.11) 4px,
+      rgba(0, 0, 0, 0.04) 4px,
+      rgba(0, 0, 0, 0.04) 6px,
+      rgba(0, 0, 0, 0.16) 6px,
+      rgba(0, 0, 0, 0.16) 10px,
+      rgba(255, 255, 255, 0.02) 10px,
+      rgba(255, 255, 255, 0.02) 12px
+    );
+}
+
+.face--end {
+  background-color: var(--c-dark);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 4px,
+      rgba(0, 0, 0, 0.14) 4px,
+      rgba(0, 0, 0, 0.14) 9px
+    );
+}
+
+.face--end::after {
+  content: "";
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.34);
+}
+
+/* Six faces of the cuboid */
+.face--back {
+  width: var(--cw);
+  height: var(--ch);
+  left: 0;
+  top: 0;
+  transform: translateZ(calc(var(--cd) * -0.5)) rotateY(180deg);
+  background-color: var(--c-dark);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 4px,
+      rgba(0, 0, 0, 0.16) 4px,
+      rgba(0, 0, 0, 0.16) 10px
+    );
+}
+
+.face--top {
+  width: var(--cw);
+  height: var(--cd);
+  left: 0;
+  top: calc((var(--ch) - var(--cd)) * 0.5);
+  transform: rotateX(90deg) translateZ(calc(var(--ch) * 0.5));
+  background-color: var(--c-main);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 4px,
+      rgba(0, 0, 0, 0.1) 4px,
+      rgba(0, 0, 0, 0.1) 10px
+    );
+}
+
+.face--bottom {
+  width: var(--cw);
+  height: var(--cd);
+  left: 0;
+  top: calc((var(--ch) - var(--cd)) * 0.5);
+  transform: rotateX(-90deg) translateZ(calc(var(--ch) * 0.5));
+  background-color: var(--c-dark);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.45));
+}
+
+.face--left {
+  width: var(--cd);
+  height: var(--ch);
+  left: calc((var(--cw) - var(--cd)) * 0.5);
+  top: 0;
+  transform: rotateY(-90deg) translateZ(calc(var(--cw) * 0.5));
+}
+
+.face--right {
+  width: var(--cd);
+  height: var(--ch);
+  left: calc((var(--cw) - var(--cd)) * 0.5);
+  top: 0;
+  transform: rotateY(90deg) translateZ(calc(var(--cw) * 0.5));
+}
+
+/* Interior navy back wall holding the section content */
+.interior {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  height: var(--ch);
+  transform: translateZ(calc(var(--cd) * -0.5 + 2px));
+  background-color: var(--navy-wall);
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.05), transparent 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 5px,
+      rgba(0, 0, 0, 0.14) 5px,
+      rgba(0, 0, 0, 0.14) 11px
+    );
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5% 7%;
+  overflow: hidden;
+  /* Scale font size proportionally with container width */
+  font-size: calc(var(--cw) * 0.0265);
+}
+
+.interior__content {
+  width: 100%;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.38s ease 0.18s, transform 0.38s ease 0.18s;
+}
+
+.container-slot.is-open .interior__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.interior__kicker {
+  display: block;
+  margin: 0 0 0.45em;
+  font-family: var(--font-body);
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+
+.interior__title {
+  margin: 0 0 0.45em;
+  font-family: var(--font-display);
+  font-size: 2.35em;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.interior__title:focus {
+  outline: none;
+}
+
+.interior__title:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #333538;
+.interior__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-ink);
+  font-size: 1.08em;
+  letter-spacing: 0.01em;
 }
 
-/* Navigation Active Indicator */
-.nav-link.active {
-  color: #4edea3 !important;
-  font-weight: 600;
+.interior__body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.04em;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #dce7f5;
+  max-width: 34ch;
 }
 
-.mobile-nav-link.active {
-  color: #4edea3 !important;
-  font-weight: 600;
+.interior__list {
+  list-style: none;
+  margin: 0.35em 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42em;
 }
 
-/* Node Highlight Animations */
-.pipeline-node.active-node {
-  border-color: #4edea3 !important;
-  background-color: rgba(78, 222, 163, 0.08) !important;
-  transform: translateX(4px);
+.interior__list li {
+  font-size: 0.96em;
+  line-height: 1.28;
+  color: #dce7f5;
 }
 
-.blueprint-node.active-bp {
-  border-color: #4edea3 !important;
-  background-color: rgba(78, 222, 163, 0.12) !important;
+.interior__list strong {
+  color: #ffffff;
+  font-weight: 700;
 }
 
-/* Modal Open Body Lock */
-body.modal-open {
+.interior__list span {
+  color: var(--ink-muted);
+}
+
+.interior__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-top: 0.65em;
+}
+
+.interior__chip {
+  padding: 0.3em 0.72em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-body);
+  font-size: 0.88em;
+  font-weight: 700;
+  color: #f3f8ff;
+  white-space: nowrap;
+}
+
+.interior__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48em;
+  margin-top: 0.78em;
+}
+
+.interior__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.78em;
+  padding: 0.44em 0.95em;
+  border-radius: 999px;
+  background: var(--c-main);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.interior__actions .interior__cta {
+  margin-top: 0;
+}
+
+.interior__cta--secondary {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.interior__cta:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.interior__cta:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* Front Doors Container */
+.doors {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--cd) * 0.5));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.45s var(--ease-crane);
+}
+
+.door--left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.door--right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.container-slot.is-open .door--left {
+  transition: transform 0.75s var(--ease-spring);
+  transform: rotateY(-122deg);
+}
+
+.container-slot.is-open .door--right {
+  transition: transform 0.75s var(--ease-spring);
+  transform: rotateY(122deg);
+}
+
+.door__side {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.24);
 }
 
-/* Code Snippet Prettifier */
-pre code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  line-height: 1.6;
+/* Centre seam between doors */
+.door--left .door__side--outer {
+  border-right: 1.5px solid rgba(0, 0, 0, 0.42);
+}
+.door--right .door__side--outer {
+  border-left: 1.5px solid rgba(0, 0, 0, 0.42);
 }
 
-/* Print Styles for Resume Modal */
-@media print {
-  body * {
-    visibility: hidden;
+.door__side--inner {
+  transform: rotateY(180deg);
+  background-color: var(--c-dark);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.45)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 4px,
+      rgba(0, 0, 0, 0.14) 4px,
+      rgba(0, 0, 0, 0.14) 10px
+    );
+}
+
+/* Label spanning both doors, clipped cleanly per door */
+.door__label {
+  position: absolute;
+  top: 7%;
+  width: var(--cw);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--ch) * var(--label-scale));
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-align: left;
+  padding-left: 5%;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.door--left .door__label {
+  left: 0;
+}
+
+.door--right .door__label {
+  left: -100%;
+}
+
+/* Small tag at bottom-right of the right door */
+.door__tag {
+  position: absolute;
+  right: 10%;
+  bottom: 8%;
+  font-family: var(--font-body);
+  font-size: max(8px, calc(var(--ch) * 0.095));
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Accessible clickable button overlaying the container front */
+.container-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translateZ(calc(var(--cd) * 0.5 + 1.5px));
+  pointer-events: auto;
+}
+
+.container-trigger:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: -5px;
+}
+
+.container-slot.is-open .container-trigger {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Phones (700px and narrower)
+   ========================================================================== */
+
+@media (max-width: 700px) {
+  :root {
+    --pad-x: 14px;
+    --nav-h: auto;
+    --rail-top: 10px;
+    --rail-h: 14px;
   }
-  #resume-modal, #resume-modal * {
-    visibility: visible;
-  }
-  #resume-modal {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
+
+  .nav {
     height: auto;
-    background: #ffffff !important;
-    color: #000000 !important;
+    padding: 10px var(--pad-x) 8px;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 8px;
   }
-  #resume-modal .bg-surface-container-low,
-  #resume-modal .bg-surface-container {
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: none !important;
+
+  .nav__logo img {
+    width: 92px;
+    max-height: 34px;
   }
-  #resume-modal button {
-    display: none !important;
+
+  .nav__cta {
+    font-size: 14px;
+  }
+
+  .nav__links {
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .nav__link {
+    font-size: 13px;
+    padding: 4px 2px;
+  }
+
+  .depot-meta,
+  .stage__hint {
+    display: none;
+  }
+
+  .container-slot {
+    --label-scale: 0.25;
+  }
+
+  .interior {
+    font-size: calc(var(--cw) * 0.031);
+    padding: 6% 6.5%;
+  }
+
+  .interior__title {
+    font-size: 2.1em;
+  }
+
+  .interior__body {
+    font-size: 1.02em;
+    line-height: 1.32;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.001ms !important;
   }
 }
